@@ -11,16 +11,17 @@ const ImagePreview = ({ file }) => {
 
     if (!file) return;
 
-    const imageUrl = URL.createObjectURL(file);
+    const url = URL.createObjectURL(file);
 
-    setPreview(imageUrl);
+    setPreview(url);
 
 
     return () => {
-      URL.revokeObjectURL(imageUrl);
+      URL.revokeObjectURL(url);
     };
 
   }, [file]);
+
 
 
   if (!file || !preview) {
@@ -28,35 +29,124 @@ const ImagePreview = ({ file }) => {
   }
 
 
-  return (
-    <div className="mt-8 bg-white rounded-xl shadow p-4 sm:p-6 overflow-hidden">
 
-      <h2 className="text-xl font-bold text-gray-900 mb-4">
-        Image Preview
+  return (
+
+    <div className="
+      mt-8
+      bg-white
+      rounded-2xl
+      shadow-lg
+      p-6
+      sm:p-8
+    ">
+
+
+      <h2 className="
+        text-xl
+        font-bold
+        text-gray-900
+        mb-5
+      ">
+        Selected Image
       </h2>
 
 
-      <img
-       src={preview}
-       alt="Selected preview"
-       className="w-full max-w-md h-auto rounded-lg mx-auto object-contain"/>
 
+      <div className="
+        bg-gray-100
+        rounded-xl
+        p-4
+        flex
+        justify-center
+      ">
 
-      <div className="mt-4 text-gray-800">
+        <img
 
-        <p>
-          <strong>Name:</strong> {file.name}
-        </p>
+          src={preview}
 
-        <p>
-          <strong>Size:</strong>{" "}
-          {(file.size / 1024).toFixed(2)} KB
-        </p>
+          alt="Selected image"
+
+          className="
+            max-h-80
+            w-auto
+            rounded-lg
+            object-contain
+          "
+
+        />
 
       </div>
 
+
+
+      <div className="mt-5 space-y-3">
+
+
+        <div className="
+          flex
+          justify-between
+          text-gray-700
+        ">
+
+          <span>
+            File Name
+          </span>
+
+          <span className="font-medium truncate ml-4">
+            {file.name}
+          </span>
+
+        </div>
+
+
+
+        <div className="
+          flex
+          justify-between
+          text-gray-700
+        ">
+
+          <span>
+            Original Size
+          </span>
+
+          <span className="font-semibold text-blue-600">
+
+            {(file.size / 1024).toFixed(2)} KB
+
+          </span>
+
+        </div>
+
+
+      </div>
+
+
+
+      <div className="
+        mt-6
+        bg-blue-50
+        text-blue-700
+        rounded-xl
+        p-4
+        text-sm
+      ">
+
+        ✓ Ready for compression
+
+        <br />
+
+        Your image will be processed securely.
+
+      </div>
+
+
+
     </div>
+
   );
+
 };
 
 

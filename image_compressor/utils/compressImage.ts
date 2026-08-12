@@ -15,6 +15,7 @@ export async function compressImage(
   const maxDimension = 1920;
 
   if (width > maxDimension || height > maxDimension) {
+
     const ratio = Math.min(
       maxDimension / width,
       maxDimension / height
@@ -30,7 +31,8 @@ export async function compressImage(
     height
   );
 
-  const targetBytes = Number(targetSize) * 1024;
+  const targetBytes =
+    Number(targetSize) * 1024;
 
   const compress = (
     quality: number
@@ -55,37 +57,7 @@ export async function compressImage(
       );
 
     });
-
   };
-
-  // ===== DEBUG START =====
-
-  console.log("Original File");
-  console.log({
-    name: file.name,
-    type: file.type,
-    sizeKB: (file.size / 1024).toFixed(2),
-    width,
-    height,
-    targetSize,
-    targetBytes,
-  });
-
-  const q100 = await compress(1.0);
-  const q90 = await compress(0.9);
-  const q80 = await compress(0.8);
-  const q70 = await compress(0.7);
-  const q50 = await compress(0.5);
-
-  console.table({
-    q100: (q100.size / 1024).toFixed(2),
-    q90: (q90.size / 1024).toFixed(2),
-    q80: (q80.size / 1024).toFixed(2),
-    q70: (q70.size / 1024).toFixed(2),
-    q50: (q50.size / 1024).toFixed(2),
-  });
-
-  // ===== DEBUG END =====
 
   const compressedBlob =
     await binarySearchQuality(
@@ -95,10 +67,9 @@ export async function compressImage(
 
   return new File(
     [compressedBlob],
-    `compressed-${file.name}`,
+    `compressed-${file.name.replace(/\.[^/.]+$/, "")}.jpg`,
     {
       type: "image/jpeg",
     }
   );
-
 }

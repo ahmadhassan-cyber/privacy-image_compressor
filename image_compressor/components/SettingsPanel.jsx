@@ -1,103 +1,130 @@
 "use client";
 
 const SettingsPanel = ({
-  quality,
-  setQuality,
   targetSize,
   setTargetSize,
   handleCompress,
   isCompressing,
 }) => {
-
-  const sizes = [
-    "100",
-    "200",
-    "500",
-    "1024",
-  ];
-
-
   return (
-    <div className="mt-8 bg-white rounded-xl shadow p-6">
+    <div className="mt-8 bg-white rounded-3xl shadow-lg border border-gray-200 p-8">
 
-      <h2 className="text-xl font-bold text-gray-900 mb-5">
+      <h2 className="text-2xl font-bold text-[#1A202C] mb-6">
         Compression Settings
       </h2>
 
+      {/* Target Size */}
+      <div className="mb-6">
 
-      <h3 className="font-medium text-gray-700 mb-3">
-        Choose Target Size
-      </h3>
+        <label className="block text-gray-700 font-semibold mb-2">
+          Target Size
+        </label>
 
-
-      <div className="grid grid-cols-2 gap-3 mb-6">
-
-        {sizes.map((size) => (
-
-          <button
-            key={size}
-            onClick={() => setTargetSize(size)}
-            className={`px-4 py-2 rounded-lg border ${
-              targetSize === size
-                ? "bg-blue-600 text-white"
-                : "bg-gray-100"
-            }`}
-          >
-
-            Under {size === "1024" ? "1 MB" : `${size} KB`}
-
-          </button>
-
-        ))}
+        <select
+          value={targetSize}
+          onChange={(e) => setTargetSize(e.target.value)}
+          className="
+            w-full
+            rounded-xl
+            border
+            border-gray-300
+            bg-[#F4F6F8]
+            px-4
+            py-3
+            text-[#1A202C]
+            focus:outline-none
+            focus:ring-2
+            focus:ring-[#0066FF]
+          "
+        >
+          <option value="50">50 KB</option>
+          <option value="100">100 KB</option>
+          <option value="200">200 KB</option>
+          <option value="500">500 KB</option>
+          <option value="1024">1 MB</option>
+          <option value="2048">2 MB</option>
+          <option value="5120">5 MB</option>
+          <option value="10240">10 MB</option>
+          <option value="">Custom...</option>
+        </select>
 
       </div>
 
+      {/* Custom Size */}
+      {targetSize === "" && (
+        <div className="mb-6">
 
-      <h3 className="font-medium text-gray-700 mb-3">
-        Custom Size (KB)
-      </h3>
+          <label className="block text-gray-700 font-semibold mb-2">
+            Custom Size (KB)
+          </label>
 
+          <input
+            type="number"
+            placeholder="Enter target size in KB"
+            onChange={(e) => setTargetSize(e.target.value)}
+            className="
+              w-full
+              rounded-xl
+              border
+              border-gray-300
+              bg-[#F4F6F8]
+              px-4
+              py-3
+              focus:outline-none
+              focus:ring-2
+              focus:ring-[#0066FF]
+            "
+          />
 
-      <input
-        type="number"
-        value={targetSize}
-        onChange={(e) => setTargetSize(e.target.value)}
-        placeholder="Enter size"
-        className="w-full border rounded-lg p-3 mb-6"
-      />
+        </div>
+      )}
 
+      {/* Automatic Quality */}
+      <div className="rounded-2xl bg-blue-50 border border-blue-100 p-4 mb-8">
 
-      <h3 className="font-medium text-gray-700 mb-3">
-        Quality: {quality}%
-      </h3>
+        <h3 className="font-semibold text-[#0066FF]">
+          ⚡ Quality: Automatic
+        </h3>
 
+        <p className="text-sm text-gray-600 mt-2">
+          Our compression engine automatically finds the best balance
+          between image quality and file size.
+        </p>
 
-      <input
-        type="range"
-        min="10"
-        max="100"
-        value={quality}
-        onChange={(e) => setQuality(Number(e.target.value))}
-        className="w-full mb-6"
-      />
+      </div>
 
-
+      {/* Compress Button */}
       <button
         onClick={handleCompress}
         disabled={isCompressing}
-        className="w-full bg-blue-600 text-white py-3 rounded-lg"
+        className="
+          w-full
+          bg-[#0066FF]
+          hover:bg-blue-700
+          disabled:bg-gray-400
+          text-white
+          font-semibold
+          py-4
+          rounded-xl
+          transition
+          shadow-lg
+        "
       >
-
         {isCompressing
-          ? "Compressing..."
-          : "Compress Image"}
+  ? (
+      <span className="flex items-center justify-center gap-2">
+        <span className="animate-spin">
+          ⚙️
+        </span>
 
+        Compressing...
+      </span>
+    )
+  : "Compress Image"}
       </button>
-
 
     </div>
   );
 };
-
 
 export default SettingsPanel;
