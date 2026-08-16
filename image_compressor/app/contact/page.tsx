@@ -90,7 +90,7 @@ return (
           font-semibold
           text-[#0066FF]
         ">
-          ahmadhassan6336@gmail.com
+          privacyimagecompressor@gmail.com
         </p>
 
       </section>

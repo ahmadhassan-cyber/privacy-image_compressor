@@ -4,87 +4,39 @@ export async function binarySearchQuality(
   maxIterations = 15
 ): Promise<Blob> {
 
-  let low = 0.1;
+  let low = 0.05;
   let high = 1.0;
 
   let bestBlob: Blob | null = null;
-  let bestQuality = 0;
 
-
-  // Phase 1: Binary search
   for (let i = 0; i < maxIterations; i++) {
 
     const quality = (low + high) / 2;
 
     const blob = await compress(quality);
 
-
     if (blob.size <= targetBytes) {
 
-      // Keep highest quality under target
-      if (
-        !bestBlob ||
-        blob.size > bestBlob.size
-      ) {
-        bestBlob = blob;
-        bestQuality = quality;
-      }
+      bestBlob = blob;
 
+      // Try higher quality
       low = quality;
 
     } else {
 
+      // Need more compression
       high = quality;
-
     }
   }
 
-
-  // Phase 2: Fine tuning around best quality
+  // If we found a valid result, return the highest-quality
+  // result found under the target.
   if (bestBlob) {
-
-    const start = Math.max(
-      0.1,
-      bestQuality - 0.05
-    );
-
-    const end = Math.min(
-      1,
-      bestQuality + 0.05
-    );
-
-
-    for (
-      let q = start;
-      q <= end;
-      q += 0.005
-    ) {
-
-      const blob = await compress(q);
-
-
-      if (
-        blob.size <= targetBytes &&
-        blob.size > bestBlob.size
-      ) {
-
-        bestBlob = blob;
-
-      }
-
-    }
-
+    return bestBlob;
   }
 
-
-  if (!bestBlob) {
-
-    // If impossible to get under target,
-    // return lowest quality result
-    return await compress(0.1);
-
-  }
-
-
-  return bestBlob;
+  // No quality level could reach the target.
+  // Return the lowest quality result so the caller
+  // can reduce resolution and try again.
+  return await compress(0.05);
 }
