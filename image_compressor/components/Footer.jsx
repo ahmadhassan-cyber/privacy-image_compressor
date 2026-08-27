@@ -70,15 +70,13 @@ const Footer = () => {
 
             <li>
               <span className="text-gray-500">
-                Resize Images
+                Coming Soon: Convert Images
               </span>
             </li>
 
-            <li>
-              <span className="text-gray-500">
-                Convert Images
-              </span>
-            </li>
+            <Link href="/image-resizer" className="hover:text-white transition">
+             Resize Images
+            </Link>
 
           </ul>
 
