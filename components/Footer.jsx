@@ -67,12 +67,13 @@ const Footer = () => {
                 Compress Images
               </Link>
             </li>
-
+            
             <li>
-              <span className="text-gray-500">
-                Coming Soon: Convert Images
-              </span>
+               <Link href="/image-converter" className="hover:text-white transition">
+              Convert Images
+            </Link>
             </li>
+            
 
             <Link href="/image-resizer" className="hover:text-white transition">
              Resize Images
