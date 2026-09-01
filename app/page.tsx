@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import {
+  getImageForCompressor,
+  clearTransferredImage,
+} from "../utils/fileHandoff";
 
 import UploadBox from "@/components/UploadBox";
 import ImagePreview from "@/components/ImagePreview";
@@ -29,13 +33,55 @@ export default function Home() {
 
   // Scroll to compression settings after an image is selected
   useEffect(() => {
-    if (selectedFile) {
-      settingsRef.current?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
+  let isMounted = true;
+
+  const loadTransferredImage = async () => {
+    try {
+      const transferredFile =
+        await getImageForCompressor();
+
+      if (!transferredFile) {
+        return;
+      }
+
+      if (!isMounted) {
+        return;
+      }
+
+      setSelectedFile(transferredFile);
+      setCompressedImage(null);
+      setErrorMessage("");
+      setTargetSize("");
+
+      /*
+       * The file is now safely inside
+       * React state, so the temporary
+       * IndexedDB handoff can be removed.
+       */
+      await clearTransferredImage();
+    } catch (error) {
+      console.error(
+        "Unable to load transferred image:",
+        error
+      );
     }
-  }, [selectedFile]);
+  };
+
+  loadTransferredImage();
+
+  return () => {
+    isMounted = false;
+  };
+}, []);
+  
+  useEffect(() => {
+  if (selectedFile) {
+    settingsRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }
+}, [selectedFile]);
 
   // Scroll to result after compression completes
   useEffect(() => {

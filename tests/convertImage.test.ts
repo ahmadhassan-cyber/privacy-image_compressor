@@ -1,9 +1,25 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
+
 import {
   convertImage,
+  type OutputFormat,
 } from "../utils/convertImage";
 
 describe("convertImage", () => {
+  let mockContext: {
+    fillStyle: string;
+    fillRect: ReturnType<typeof vi.fn>;
+    drawImage: ReturnType<typeof vi.fn>;
+  };
+
+  let mockToBlob: ReturnType<typeof vi.fn>;
+
   beforeEach(() => {
     vi.restoreAllMocks();
 
@@ -29,11 +45,13 @@ describe("convertImage", () => {
     vi.spyOn(URL, "revokeObjectURL")
       .mockImplementation(() => {});
 
-    const mockContext = {
+    mockContext = {
       fillStyle: "",
       fillRect: vi.fn(),
       drawImage: vi.fn(),
     };
+
+    mockToBlob = vi.fn();
 
     const originalCreateElement =
       document.createElement.bind(document);
@@ -52,92 +70,54 @@ describe("convertImage", () => {
               .fn()
               .mockReturnValue(mockContext),
 
-            toBlob: vi
-              .fn()
-              .mockImplementation(
-                (
-                  callback: BlobCallback,
-                  type?: string
-                ) => {
-                  callback(
-                    new Blob(
-                      ["converted-image"],
-                      {
-                        type:
-                          type ??
-                          "image/png",
-                      }
-                    )
-                  );
-                }
-              ),
+            toBlob: mockToBlob,
           } as unknown as HTMLCanvasElement;
         }
 
-        return originalCreateElement(
-          tagName
-        );
+        return originalCreateElement(tagName);
       }) as typeof document.createElement
     );
   });
 
-  it("should convert an image to JPEG", async () => {
-    const originalFile = new File(
-      ["test-image"],
-      "test-image.png",
-      { type: "image/png" }
+  function mockSuccessfulEncoding(
+    type: OutputFormat
+  ) {
+    mockToBlob.mockImplementation(
+      (
+        callback: BlobCallback
+      ) => {
+        callback(
+          new Blob(
+            ["converted-image"],
+            { type }
+          )
+        );
+      }
     );
+  }
 
-    const convertedFile = await convertImage(
-      originalFile,
+  it("should convert an image to JPEG", async () => {
+    mockSuccessfulEncoding(
       "image/jpeg"
     );
 
-    expect(convertedFile).toBeInstanceOf(File);
-    expect(convertedFile.type).toBe("image/jpeg");
-  });
-
-  it("should convert an image to PNG", async () => {
-    const originalFile = new File(
-      ["test-image"],
-      "test-image.jpg",
-      { type: "image/jpeg" }
-    );
-
-    const convertedFile = await convertImage(
-      originalFile,
-      "image/png"
-    );
-
-    expect(convertedFile).toBeInstanceOf(File);
-    expect(convertedFile.type).toBe("image/png");
-  });
-
-  it("should convert an image to WebP", async () => {
     const originalFile = new File(
       ["test-image"],
       "test-image.png",
       { type: "image/png" }
     );
 
-    const convertedFile = await convertImage(
-      originalFile,
-      "image/webp"
+    const convertedFile =
+      await convertImage(
+        originalFile,
+        "image/jpeg"
+      );
+
+    expect(convertedFile).toBeInstanceOf(
+      File
     );
 
-    expect(convertedFile).toBeInstanceOf(File);
-    expect(convertedFile.type).toBe("image/webp");
-  });
-
-  it("should create the expected JPEG filename", async () => {
-    const originalFile = new File(
-      ["test-image"],
-      "test-image.png",
-      { type: "image/png" }
-    );
-
-    const convertedFile = await convertImage(
-      originalFile,
+    expect(convertedFile.type).toBe(
       "image/jpeg"
     );
 
@@ -146,20 +126,298 @@ describe("convertImage", () => {
     );
   });
 
-  it("should create the expected WebP filename", async () => {
+  it("should convert an image to PNG", async () => {
+    mockSuccessfulEncoding(
+      "image/png"
+    );
+
+    const originalFile = new File(
+      ["test-image"],
+      "test-image.jpg",
+      { type: "image/jpeg" }
+    );
+
+    const convertedFile =
+      await convertImage(
+        originalFile,
+        "image/png"
+      );
+
+    expect(convertedFile).toBeInstanceOf(
+      File
+    );
+
+    expect(convertedFile.type).toBe(
+      "image/png"
+    );
+
+    expect(convertedFile.name).toBe(
+      "converted-test-image.png"
+    );
+  });
+
+  it("should convert an image to WebP", async () => {
+    mockSuccessfulEncoding(
+      "image/webp"
+    );
+
     const originalFile = new File(
       ["test-image"],
       "test-image.png",
       { type: "image/png" }
     );
 
-    const convertedFile = await convertImage(
-      originalFile,
+    const convertedFile =
+      await convertImage(
+        originalFile,
+        "image/webp"
+      );
+
+    expect(convertedFile).toBeInstanceOf(
+      File
+    );
+
+    expect(convertedFile.type).toBe(
       "image/webp"
     );
 
     expect(convertedFile.name).toBe(
       "converted-test-image.webp"
+    );
+  });
+
+  it("should use quality for JPEG", async () => {
+    mockSuccessfulEncoding(
+      "image/jpeg"
+    );
+
+    const originalFile = new File(
+      ["test-image"],
+      "test-image.png",
+      { type: "image/png" }
+    );
+
+    await convertImage(
+      originalFile,
+      "image/jpeg"
+    );
+
+    expect(mockToBlob).toHaveBeenCalledTimes(
+      1
+    );
+
+    const [
+      callback,
+      type,
+      quality,
+    ] = mockToBlob.mock.calls[0];
+
+    expect(type).toBe(
+      "image/jpeg"
+    );
+
+    expect(quality).toBe(0.90);
+
+    expect(callback).toEqual(
+      expect.any(Function)
+    );
+  });
+
+  it("should use quality for WebP", async () => {
+    mockSuccessfulEncoding(
+      "image/webp"
+    );
+
+    const originalFile = new File(
+      ["test-image"],
+      "test-image.png",
+      { type: "image/png" }
+    );
+
+    await convertImage(
+      originalFile,
+      "image/webp"
+    );
+
+    expect(mockToBlob).toHaveBeenCalledTimes(
+      1
+    );
+
+    const [
+      callback,
+      type,
+      quality,
+    ] = mockToBlob.mock.calls[0];
+
+    expect(type).toBe(
+      "image/webp"
+    );
+
+    expect(quality).toBe(0.90);
+
+    expect(callback).toEqual(
+      expect.any(Function)
+    );
+  });
+
+  it("should not pass a quality value for PNG", async () => {
+    mockSuccessfulEncoding(
+      "image/png"
+    );
+
+    const originalFile = new File(
+      ["test-image"],
+      "test-image.jpg",
+      { type: "image/jpeg" }
+    );
+
+    await convertImage(
+      originalFile,
+      "image/png"
+    );
+
+    expect(mockToBlob).toHaveBeenCalledTimes(
+      1
+    );
+
+    const [
+      callback,
+      type,
+      quality,
+    ] = mockToBlob.mock.calls[0];
+
+    expect(type).toBe(
+      "image/png"
+    );
+
+    expect(quality).toBeUndefined();
+
+    expect(callback).toEqual(
+      expect.any(Function)
+    );
+  });
+
+  it("should fill the canvas with white when converting to JPEG", async () => {
+    mockSuccessfulEncoding(
+      "image/jpeg"
+    );
+
+    const originalFile = new File(
+      ["test-image"],
+      "transparent.png",
+      { type: "image/png" }
+    );
+
+    await convertImage(
+      originalFile,
+      "image/jpeg"
+    );
+
+    expect(
+      mockContext.fillRect
+    ).toHaveBeenCalledWith(
+      0,
+      0,
+      800,
+      600
+    );
+
+    expect(
+      mockContext.fillStyle
+    ).toBe("#ffffff");
+  });
+
+  it("should not fill the canvas when converting to PNG", async () => {
+    mockSuccessfulEncoding(
+      "image/png"
+    );
+
+    const originalFile = new File(
+      ["test-image"],
+      "test-image.jpg",
+      { type: "image/jpeg" }
+    );
+
+    await convertImage(
+      originalFile,
+      "image/png"
+    );
+
+    expect(
+      mockContext.fillRect
+    ).not.toHaveBeenCalled();
+  });
+
+  it("should draw the image at its original dimensions", async () => {
+    mockSuccessfulEncoding(
+      "image/webp"
+    );
+
+    const originalFile = new File(
+      ["test-image"],
+      "test-image.png",
+      { type: "image/png" }
+    );
+
+    await convertImage(
+      originalFile,
+      "image/webp"
+    );
+
+    expect(
+      mockContext.drawImage
+    ).toHaveBeenCalledWith(
+      expect.anything(),
+      0,
+      0,
+      800,
+      600
+    );
+  });
+
+  it("should revoke the temporary object URL after conversion", async () => {
+    mockSuccessfulEncoding(
+      "image/webp"
+    );
+
+    const originalFile = new File(
+      ["test-image"],
+      "test-image.png",
+      { type: "image/png" }
+    );
+
+    await convertImage(
+      originalFile,
+      "image/webp"
+    );
+
+    expect(
+      URL.revokeObjectURL
+    ).toHaveBeenCalledWith(
+      "blob:mock-image"
+    );
+  });
+
+  it("should reject when image encoding fails", async () => {
+    mockToBlob.mockImplementation(
+      (callback: BlobCallback) => {
+        callback(null);
+      }
+    );
+
+    const originalFile = new File(
+      ["test-image"],
+      "test-image.png",
+      { type: "image/png" }
+    );
+
+    await expect(
+      convertImage(
+        originalFile,
+        "image/webp"
+      )
+    ).rejects.toThrow(
+      "Unable to encode image as image/webp."
     );
   });
 
@@ -178,5 +436,9 @@ describe("convertImage", () => {
     ).rejects.toThrow(
       "Invalid image file."
     );
+
+    expect(
+      URL.createObjectURL
+    ).not.toHaveBeenCalled();
   });
 });

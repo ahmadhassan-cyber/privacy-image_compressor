@@ -40,9 +40,6 @@ export default function ImageConverterPage() {
   const [error, setError] =
     useState<string>("");
 
-  /*
-   * Scroll targets
-   */
   const uploadRef =
     useRef<HTMLDivElement | null>(null);
 
@@ -52,20 +49,12 @@ export default function ImageConverterPage() {
   const resultRef =
     useRef<HTMLDivElement | null>(null);
 
-  /*
-   * Keep track of object URLs so we can
-   * safely revoke them when they are no
-   * longer needed.
-   */
   const previewURLRef =
     useRef<string>("");
 
   const convertedURLRef =
     useRef<string>("");
 
-  /*
-   * Smooth scrolling helper
-   */
   const scrollToSection = (
     ref: React.RefObject<HTMLDivElement | null>
   ) => {
@@ -77,9 +66,6 @@ export default function ImageConverterPage() {
     });
   };
 
-  /*
-   * Load selected image
-   */
   const loadImage = (file: File) => {
     if (!file.type.startsWith("image/")) {
       setError(
@@ -90,24 +76,17 @@ export default function ImageConverterPage() {
 
     setError("");
 
-    /*
-     * Clean up the previous preview URL
-     * before creating a new one.
-     */
     if (previewURLRef.current) {
       URL.revokeObjectURL(
         previewURLRef.current
       );
     }
 
-    /*
-     * Clean up an old converted image
-     * if the user chooses another image.
-     */
     if (convertedURLRef.current) {
       URL.revokeObjectURL(
         convertedURLRef.current
       );
+
       convertedURLRef.current = "";
     }
 
@@ -128,16 +107,6 @@ export default function ImageConverterPage() {
     image.onload = () => {
       setWidth(image.naturalWidth);
       setHeight(image.naturalHeight);
-
-      /*
-       * IMPORTANT:
-       * Do NOT revoke imageURL here.
-       *
-       * This URL is being used by the
-       * preview <img>. Revoking it here
-       * would make the original image
-       * disappear from the Result section.
-       */
 
       requestAnimationFrame(() => {
         scrollToSection(converterRef);
@@ -164,9 +133,6 @@ export default function ImageConverterPage() {
     image.src = imageURL;
   };
 
-  /*
-   * File input handler
-   */
   const handleFileSelect = (
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
@@ -177,16 +143,9 @@ export default function ImageConverterPage() {
       loadImage(file);
     }
 
-    /*
-     * Allows the user to select the
-     * same file again after resetting.
-     */
     event.target.value = "";
   };
 
-  /*
-   * Drag and drop handler
-   */
   const handleDrop = (
     event: React.DragEvent<HTMLDivElement>
   ) => {
@@ -200,9 +159,6 @@ export default function ImageConverterPage() {
     }
   };
 
-  /*
-   * Output format handler
-   */
   const handleFormatChange = (
     event: React.ChangeEvent<HTMLSelectElement>
   ) => {
@@ -211,9 +167,6 @@ export default function ImageConverterPage() {
     );
   };
 
-  /*
-   * Convert image
-   */
   const handleConvert = async () => {
     if (!selectedFile) {
       setError(
@@ -226,14 +179,11 @@ export default function ImageConverterPage() {
     setIsConverting(true);
 
     try {
-      /*
-       * Clean up any previous converted
-       * preview before creating a new one.
-       */
       if (convertedURLRef.current) {
         URL.revokeObjectURL(
           convertedURLRef.current
         );
+
         convertedURLRef.current = "";
       }
 
@@ -245,20 +195,19 @@ export default function ImageConverterPage() {
       const resultURL =
         URL.createObjectURL(result);
 
-      convertedURLRef.current = resultURL;
+      convertedURLRef.current =
+        resultURL;
 
       setConvertedFile(result);
       setConvertedPreview(resultURL);
 
-      /*
-       * Wait until the Result section
-       * has been rendered, then scroll to it.
-       */
       requestAnimationFrame(() => {
         scrollToSection(resultRef);
       });
     } catch (conversionError) {
-      console.error(conversionError);
+      console.error(
+        conversionError
+      );
 
       setError(
         conversionError instanceof Error
@@ -270,17 +219,12 @@ export default function ImageConverterPage() {
     }
   };
 
-  /*
-   * Reset converter
-   */
   const handleReset = () => {
-    /*
-     * Clean up current object URLs.
-     */
     if (previewURLRef.current) {
       URL.revokeObjectURL(
         previewURLRef.current
       );
+
       previewURLRef.current = "";
     }
 
@@ -288,12 +232,10 @@ export default function ImageConverterPage() {
       URL.revokeObjectURL(
         convertedURLRef.current
       );
+
       convertedURLRef.current = "";
     }
 
-    /*
-     * Reset state.
-     */
     setSelectedFile(null);
     setPreview("");
     setWidth(0);
@@ -303,20 +245,11 @@ export default function ImageConverterPage() {
     setError("");
     setIsConverting(false);
 
-    /*
-     * Return the user to the upload
-     * section instead of leaving them
-     * near the footer.
-     */
     requestAnimationFrame(() => {
       scrollToSection(uploadRef);
     });
   };
 
-  /*
-   * Final cleanup when the page is
-   * actually unmounted.
-   */
   useEffect(() => {
     return () => {
       if (previewURLRef.current) {
@@ -336,10 +269,6 @@ export default function ImageConverterPage() {
   return (
     <main className="min-h-screen bg-[#F4F6F8] py-12 px-4">
       <div className="max-w-4xl mx-auto">
-
-        {/* =========================
-            UPLOAD SECTION
-        ========================== */}
 
         <div ref={uploadRef}>
           <div className="text-center mb-10">
@@ -367,72 +296,74 @@ export default function ImageConverterPage() {
           )}
         </div>
 
-        {/* =========================
-            ERROR
-        ========================== */}
-
         {error && (
           <div className="mt-6 bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 text-center">
             {error}
           </div>
         )}
 
-        {/* =========================
-            CONVERTER SECTION
-        ========================== */}
+        <div
+          ref={converterRef}
+          className="scroll-mt-6"
+        >
+          {selectedFile &&
+            !convertedFile && (
+              <>
+                <ConvertPreview
+                  file={selectedFile}
+                  preview={preview}
+                  width={width}
+                  height={height}
+                />
 
-        <div ref={converterRef} className="scroll-mt-6">
-          {selectedFile && !convertedFile && (
-            <>
-              <ConvertPreview
-                file={selectedFile}
-                preview={preview}
-                width={width}
-                height={height}
-              />
+                <ConvertSettings
+                  outputFormat={outputFormat}
+                  isConverting={isConverting}
+                  onFormatChange={
+                    handleFormatChange
+                  }
+                  onConvert={
+                    handleConvert
+                  }
+                />
 
-              <ConvertSettings
-                outputFormat={outputFormat}
-                isConverting={isConverting}
-                onFormatChange={handleFormatChange}
-                onConvert={handleConvert}
-              />
-
-              <button
-                type="button"
-                onClick={handleReset}
-                className="
-                  mt-4
-                  w-full
-                  bg-gray-100
-                  hover:bg-gray-200
-                  text-gray-700
-                  py-3
-                  rounded-xl
-                  font-medium
-                  transition
-                "
-              >
-                Choose Different Image
-              </button>
-            </>
-          )}
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="
+                    mt-4
+                    w-full
+                    bg-gray-100
+                    hover:bg-gray-200
+                    text-gray-700
+                    py-3
+                    rounded-xl
+                    font-medium
+                    transition
+                  "
+                >
+                  Choose Different Image
+                </button>
+              </>
+            )}
         </div>
 
-        {/* =========================
-            RESULT SECTION
-        ========================== */}
-
-        <div ref={resultRef} className="scroll-mt-6">
-          {selectedFile && convertedFile && (
-            <ConvertResult
-              originalFile={selectedFile}
-              originalPreview={preview}
-              convertedFile={convertedFile}
-              convertedPreview={convertedPreview}
-              onReset={handleReset}
-            />
-          )}
+        <div
+          ref={resultRef}
+          className="scroll-mt-6"
+        >
+          {selectedFile &&
+            convertedFile && (
+              <ConvertResult
+                originalFile={selectedFile}
+                originalPreview={preview}
+                convertedFile={convertedFile}
+                convertedPreview={
+                  convertedPreview
+                }
+                onReset={handleReset}
+              />
+            )}
         </div>
 
       </div>
