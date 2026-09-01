@@ -5,9 +5,11 @@ import Link from "next/link";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
 
   const closeMenu = () => {
     setMenuOpen(false);
+    setToolsOpen(false);
   };
 
   return (
@@ -23,16 +25,51 @@ export default function Header() {
           ImageCompressor
         </Link>
 
-
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8 text-gray-700">
 
-          <Link
-            href="/"
-            className="font-medium hover:text-[#0066FF] transition"
-          >
-            Compress
-          </Link>
+          {/* Tools Dropdown */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setToolsOpen(!toolsOpen)}
+              aria-expanded={toolsOpen}
+              className="font-medium hover:text-[#0066FF] transition flex items-center gap-1"
+            >
+              Tools
+              <span className="text-sm">▾</span>
+            </button>
+
+            {toolsOpen && (
+              <div className="absolute top-full left-0 mt-3 w-56 rounded-lg border bg-white shadow-lg py-2">
+
+                <Link
+                  href="/"
+                  onClick={closeMenu}
+                  className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0066FF]"
+                >
+                  Image Compressor
+                </Link>
+
+                <Link
+                  href="/image-converter"
+                  onClick={closeMenu}
+                  className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0066FF]"
+                >
+                  Image Converter
+                </Link>
+
+                <Link
+                  href="/image-resizer"
+                  onClick={closeMenu}
+                  className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#0066FF]"
+                >
+                  Image Resizer
+                </Link>
+
+              </div>
+            )}
+          </div>
 
           <Link
             href="/about"
@@ -57,7 +94,6 @@ export default function Header() {
 
         </nav>
 
-
         {/* Mobile Menu Button */}
         <button
           type="button"
@@ -71,20 +107,56 @@ export default function Header() {
 
       </div>
 
-
       {/* Mobile Navigation */}
       {menuOpen && (
         <nav className="md:hidden border-t bg-white">
 
           <div className="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-4">
 
-            <Link
-              href="/"
-              onClick={closeMenu}
-              className="font-medium text-gray-700 hover:text-[#0066FF]"
-            >
-              Compress
-            </Link>
+            {/* Mobile Tools */}
+            <div>
+              <button
+                type="button"
+                onClick={() => setToolsOpen(!toolsOpen)}
+                aria-expanded={toolsOpen}
+                className="w-full flex items-center justify-between font-medium text-gray-700 hover:text-[#0066FF]"
+              >
+                <span>Tools</span>
+                <span className="text-sm">
+                  {toolsOpen ? "▴" : "▾"}
+                </span>
+              </button>
+
+              {toolsOpen && (
+                <div className="mt-3 ml-4 flex flex-col gap-3 border-l pl-4">
+
+                  <Link
+                    href="/"
+                    onClick={closeMenu}
+                    className="text-sm text-gray-700 hover:text-[#0066FF]"
+                  >
+                    Image Compressor
+                  </Link>
+
+                  <Link
+                    href="/image-converter"
+                    onClick={closeMenu}
+                    className="text-sm text-gray-700 hover:text-[#0066FF]"
+                  >
+                    Image Converter
+                  </Link>
+
+                  <Link
+                    href="/image-resizer"
+                    onClick={closeMenu}
+                    className="text-sm text-gray-700 hover:text-[#0066FF]"
+                  >
+                    Image Resizer
+                  </Link>
+
+                </div>
+              )}
+            </div>
 
             <Link
               href="/about"
@@ -130,7 +202,6 @@ export default function Header() {
 
         </nav>
       )}
-
     </header>
   );
 }
