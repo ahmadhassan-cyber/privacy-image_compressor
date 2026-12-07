@@ -1,6 +1,6 @@
 
 import type { Metadata } from "next";
-
+import ToolStructuredData from "@/components/shared/ToolStructuredData";
 import CompressorTool from "../components/compressor/CompressorTool";
 import CompressorContent from "../components/compressor/CompressorContent";
 import PopularSizes from "../components/compressor/PopularSizes";
@@ -37,7 +37,11 @@ export default function HomePage() {
           </p>
 
         </section>
-
+        <ToolStructuredData
+        name="Online Image Compressor"
+        description="Compress JPG, PNG and WebP images to a desired file size directly in your browser for free."
+        path="/"
+        />
         <CompressorTool initialTarget={100} />
 
         <PopularSizes />
