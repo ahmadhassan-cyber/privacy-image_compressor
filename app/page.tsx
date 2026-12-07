@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 
 import CompressorTool from "../components/compressor/CompressorTool";
 import CompressorContent from "../components/compressor/CompressorContent";
+import PopularSizes from "../components/compressor/PopularSizes";
 import ToolCards from "../components/shared/ToolCards";
 
 export const metadata: Metadata = {
@@ -32,12 +33,14 @@ export default function HomePage() {
 
           <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-gray-600 sm:text-base">
             Reduce image size to your desired KB.
-            Free, fast and private.
+            Free, fast and Secure.
           </p>
 
         </section>
 
         <CompressorTool initialTarget={100} />
+
+        <PopularSizes />
 
         <ToolCards currentTool="image-compressor" />
 
@@ -48,4 +51,5 @@ export default function HomePage() {
     </div>
   );
 }
+
 

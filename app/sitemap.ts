@@ -1,33 +1,31 @@
+
 import type { MetadataRoute } from "next";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl =
-    "https://privacy-image-compressor-ten.vercel.app";
+import {
+  siteUrl,
+  compressionPages,
+  compressionSizes,
+} from "../config/compressionPages";
 
-  return [
-    {
-      url: `${baseUrl}/`,
-    },
-    {
-      url: `${baseUrl}/image-converter`,
-    },
-    {
-      url: `${baseUrl}/image-resizer`,
-    },
-    {
-      url: `${baseUrl}/about`,
-    },
-    {
-      url: `${baseUrl}/faq`,
-    },
-    {
-      url: `${baseUrl}/contact`,
-    },
-    {
-      url: `${baseUrl}/privacy`,
-    },
-    {
-      url: `${baseUrl}/terms`,
-    },
+export default function sitemap(): MetadataRoute.Sitemap {
+  const existingRoutes = [
+    "",
+    "/image-converter",
+    "/image-resizer",
+    "/about",
+    "/faq",
+    "/contact",
+    "/privacy",
+    "/terms",
   ];
+
+  const compressionRoutes = compressionSizes.map(
+    (size) => `/${compressionPages[size].slug}`
+  );
+
+  return [...existingRoutes, ...compressionRoutes].map(
+    (route) => ({
+      url: `${siteUrl}${route}`,
+    })
+  );
 }
