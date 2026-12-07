@@ -1,206 +1,106 @@
+
 import Link from "next/link";
+import { Minimize2, ShieldCheck } from "lucide-react";
 
-const Footer = () => {
+import {
+  tools,
+  companyLinks,
+  legalLinks,
+} from "../config/tools";
+
+export default function Footer() {
   return (
-    <footer className="bg-[#1A202C] text-white mt-16">
+    <footer className="bg-[#1A202C] text-gray-300">
 
-      <div className="
-        max-w-6xl
-        mx-auto
-        px-6
-        py-12
-        grid
-        md:grid-cols-4
-        gap-10
-      ">
+      <div className="mx-auto max-w-7xl px-6 py-12">
 
-        {/* Brand */}
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
 
-        <div>
-
-          <Link
-            href="/"
-            className="
-              text-2xl
-              font-bold
-              text-blue-400
-            "
-          >
-            ImageCompressor
-          </Link>
-
-          <p className="
-            mt-4
-            text-gray-300
-            leading-relaxed
-          ">
-            Compress images to your desired size
-            while keeping quality.
-            Fast, free and secure.
-          </p>
-
-        </div>
-
-
-        {/* Tools */}
-
-        <div>
-
-          <h3 className="
-            font-semibold
-            text-lg
-            mb-4
-          ">
-            Tools
-          </h3>
-
-          <ul className="
-            space-y-3
-            text-gray-300
-          ">
-
-            <li>
-              <Link
-                href="/"
-                className="hover:text-white transition"
-              >
-                Compress Images
-              </Link>
-            </li>
-            
-            <li>
-               <Link href="/image-converter" className="hover:text-white transition">
-              Convert Images
-            </Link>
-            </li>
-            
-
-            <Link href="/image-resizer" className="hover:text-white transition">
-             Resize Images
+          <div>
+            <Link
+              href="/"
+              className="flex items-center gap-2 text-lg font-bold text-white"
+            >
+              <Minimize2 className="h-6 w-6 text-blue-400" />
+              ImageCompressor
             </Link>
 
-          </ul>
+            <p className="mt-4 text-sm leading-relaxed text-gray-400">
+              Free, fast and privacy-focused online image tools.
+              Process your images directly in your browser.
+            </p>
+
+            <div className="mt-4 flex items-center gap-2 text-sm text-green-400">
+              <ShieldCheck className="h-5 w-5" />
+              Privacy by design
+            </div>
+          </div>
+
+          <div>
+            <h2 className="mb-4 font-semibold text-white">
+              Image Tools
+            </h2>
+
+            <ul className="space-y-3 text-sm">
+              {tools.map((tool) => (
+                <li key={tool.id}>
+                  <Link
+                    href={tool.href}
+                    className="transition hover:text-white"
+                  >
+                    {tool.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="mb-4 font-semibold text-white">
+              Company
+            </h2>
+
+            <ul className="space-y-3 text-sm">
+              {companyLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="transition hover:text-white"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="mb-4 font-semibold text-white">
+              Legal
+            </h2>
+
+            <ul className="space-y-3 text-sm">
+              {legalLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="transition hover:text-white"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
         </div>
 
-
-        {/* Company */}
-
-        <div>
-
-          <h3 className="
-            font-semibold
-            text-lg
-            mb-4
-          ">
-            Company
-          </h3>
-
-          <ul className="
-            space-y-3
-            text-gray-300
-          ">
-
-            <li>
-              <Link
-                href="/about"
-                className="hover:text-white transition"
-              >
-                About
-              </Link>
-            </li>
-
-            <li>
-              <Link
-                href="/faq"
-                className="hover:text-white transition"
-              >
-                FAQ
-              </Link>
-            </li>
-
-            <li>
-              <Link
-                href="/contact"
-                className="hover:text-white transition"
-              >
-                Contact
-              </Link>
-            </li>
-
-          </ul>
-
+        <div className="mt-10 border-t border-gray-700 pt-6 text-center text-sm text-gray-400">
+          © {new Date().getFullYear()} ImageCompressor. All rights reserved.
         </div>
-
-
-        {/* Legal / Features */}
-
-        <div>
-
-          <h3 className="
-            font-semibold
-            text-lg
-            mb-4
-          ">
-            Legal
-          </h3>
-
-          <ul className="
-            space-y-3
-            text-gray-300
-          ">
-
-            <li>
-              <Link
-                href="/privacy"
-                className="hover:text-white transition"
-              >
-                Privacy Policy
-              </Link>
-            </li>
-
-            <li>
-              <Link
-                href="/terms"
-                className="hover:text-white transition"
-              >
-                Terms of Service
-              </Link>
-            </li>
-
-            <li className="text-gray-400">
-              🔒 Privacy First
-            </li>
-
-            <li className="text-gray-400">
-              ⚡ Fast Processing
-            </li>
-
-          </ul>
-
-        </div>
-
-      </div>
-
-
-      {/* Copyright */}
-
-      <div className="
-        border-t
-        border-gray-700
-        py-5
-        text-center
-        text-gray-400
-        text-sm
-      ">
-
-        © 2026 ImageCompressor.
-        All rights reserved.
 
       </div>
 
     </footer>
   );
-};
-
-export default Footer;
+}
