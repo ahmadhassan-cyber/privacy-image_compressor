@@ -34,6 +34,10 @@ export const metadata: Metadata = {
 
   creator: "ImageCompressor ",
 
+  verification: {
+    google: "mEYUwbvpWtDrCV0qzRBV4v84Hf3T0UH3aHngWBgDhqQ",
+  },
+
   robots: {
     index: true,
     follow: true,
@@ -54,7 +58,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-
       <body className="min-h-screen bg-[#F4F6F8] text-[#1A202C]">
 
         <Header />
@@ -66,7 +69,6 @@ export default function RootLayout({
         <Footer />
 
       </body>
-
     </html>
   );
 }
