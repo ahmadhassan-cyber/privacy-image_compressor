@@ -62,7 +62,16 @@ const canvasToBlob = (
           return;
         }
 
-        resolve(blob);
+        if (blob.type !== outputFormat) {
+  reject(
+    new Error(
+      "Your browser does not support the selected output format."
+    )
+  );
+  return;
+}
+
+resolve(blob);
       },
       outputFormat,
       outputFormat === "image/png" ? undefined : 0.92

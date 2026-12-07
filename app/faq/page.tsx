@@ -168,7 +168,7 @@ export default function FAQPage() {
             mb-6
             text-gray-600
           ">
-            We're working to make ImageCompressor
+            We&apos;re working to make ImageCompressor
             as simple and useful as possible.
           </p>
 

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-[#F4F6F8] px-6 py-12">
@@ -200,7 +202,7 @@ export default function AboutPage() {
                 </h3>
 
                 <p className="text-gray-600">
-                  Powerful tools don't need complicated interfaces.
+                  Powerful tools don&apos;t need complicated interfaces.
                 </p>
 
               </div>
@@ -253,7 +255,7 @@ export default function AboutPage() {
               Try ImageCompressor for free.
             </p>
 
-            <a
+            <Link
               href="/"
               className="
                 inline-block
@@ -268,7 +270,7 @@ export default function AboutPage() {
               "
             >
               Compress an Image
-            </a>
+            </Link>
 
           </section>
 

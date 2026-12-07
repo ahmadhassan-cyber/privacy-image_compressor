@@ -261,11 +261,11 @@ return (
           leading-relaxed
           text-gray-600
         ">
-          ImageCompressor is provided on an "as available"
+          ImageCompressor is provided on an &quot;as available&quot;
           basis. We make reasonable efforts to provide a
           useful and reliable service, but we do not
           guarantee that the service will always meet
-          every user's requirements.
+          every user&apos;s requirements.
         </p>
 
       </section>

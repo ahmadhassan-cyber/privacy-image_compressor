@@ -25,7 +25,7 @@ return (
         text-gray-600
       ">
         Have a question, suggestion, or problem?
-        We'd love to hear from you.
+        We&apos;d love to hear from you.
       </p>
 
     </div>
@@ -130,7 +130,7 @@ return (
             </h3>
 
             <p className="text-gray-600">
-              Tell us if something isn't working as
+              Tell us if something isn&apos;t working as
               expected.
             </p>
 
@@ -196,7 +196,7 @@ return (
             </h3>
 
             <p className="text-gray-600">
-              We'd appreciate your thoughts about the
+              We&apos;d appreciate your thoughts about the
               website and the experience.
             </p>
 

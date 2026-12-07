@@ -1,4 +1,4 @@
-import {
+﻿import {
   beforeEach,
   describe,
   expect,
@@ -122,7 +122,7 @@ describe("convertImage", () => {
     );
 
     expect(convertedFile.name).toBe(
-      "converted-test-image.jpg"
+      "test-image.jpg"
     );
   });
 
@@ -152,7 +152,7 @@ describe("convertImage", () => {
     );
 
     expect(convertedFile.name).toBe(
-      "converted-test-image.png"
+      "test-image.png"
     );
   });
 
@@ -182,7 +182,7 @@ describe("convertImage", () => {
     );
 
     expect(convertedFile.name).toBe(
-      "converted-test-image.webp"
+      "test-image.webp"
     );
   });
 
@@ -216,7 +216,7 @@ describe("convertImage", () => {
       "image/jpeg"
     );
 
-    expect(quality).toBe(0.90);
+    expect(quality).toBe(0.92);
 
     expect(callback).toEqual(
       expect.any(Function)
@@ -253,7 +253,7 @@ describe("convertImage", () => {
       "image/webp"
     );
 
-    expect(quality).toBe(0.90);
+    expect(quality).toBe(0.92);
 
     expect(callback).toEqual(
       expect.any(Function)
@@ -417,7 +417,7 @@ describe("convertImage", () => {
         "image/webp"
       )
     ).rejects.toThrow(
-      "Unable to encode image as image/webp."
+      "Unable to create the converted image."
     );
   });
 
@@ -434,11 +434,27 @@ describe("convertImage", () => {
         "image/png"
       )
     ).rejects.toThrow(
-      "Invalid image file."
+      "Please select a valid image file."
     );
 
     expect(
       URL.createObjectURL
     ).not.toHaveBeenCalled();
+  });
+
+  it("should reject an incorrect encoded image format", async () => {
+    mockSuccessfulEncoding("image/png");
+
+    const originalFile = new File(
+      ["test-image"],
+      "test-image.png",
+      { type: "image/png" }
+    );
+
+    await expect(
+      convertImage(originalFile, "image/webp")
+    ).rejects.toThrow(
+      "Your browser does not support the selected output format."
+    );
   });
 });
