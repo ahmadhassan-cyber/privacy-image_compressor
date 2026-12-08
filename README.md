@@ -1,36 +1,135 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+ImageCompressor — Free Online Image Tools
+A free, privacy-first online image compressor, converter and
+resizer. Process your images directly in your browser without
+uploading them to a server.
+Live Website
+[Use ImageCompressor for Free](https://privacy-image-compressor-ten.vercel.app/)
+
+No registration, installation or payment required.
+ Available Tools
+| Tool                                                                 | Description |
+| ---                                                                  | --- |
+| [Image Compressor](https://privacy-image-compressor-ten.vercel.app/) | Compress images to a target file size |
+| [Image Converter](https://privacy-image-compressor-ten.vercel.app/image-converter) | Convert between JPG, PNG and WebP |
+| [Image Resizer](https://privacy-image-compressor-ten.vercel.app/image-resizer) | Resize images to custom pixel dimensions |
+ Compress Images to Specific File Sizes
+- [Compress Image to 20KB](https://privacy-image-compressor-ten.vercel.app/compress-image-to-20kb)
+- [Compress Image to 50KB](https://privacy-image-compressor-ten.vercel.app/compress-image-to-50kb)
+- [Compress Image to 100KB](https://privacy-image-compressor-ten.vercel.app/compress-image-to-100kb)
+- [Compress Image to 200KB](https://privacy-image-compressor-ten.vercel.app/compress-image-to-200kb)
+
+Useful for university applications, job applications, online
+forms, document submissions and profile pictures.
+Key Features
+- Free browser-based image processing
+- Custom target file size compression
+- JPG, PNG and WebP support
+- Custom image dimensions
+- Aspect ratio preservation
+- Drag-and-drop image selection
+- Original and processed image comparison
+- Responsive desktop and mobile interface
+- No account required
+- No image uploads to a processing server                                                                                   Privacy and Security
+
+Images are processed locally using browser technologies.
+Selected images and processed files are not uploaded to
+a processing server.
+
+The application includes:
+
+- Client-side image processing
+- HTTPS
+- Security response headers
+- File validation
+- Privacy-friendly website analytics
+
+Read our [Privacy Policy](https://privacy-image-compressor-ten.vercel.app/privacy)
+for more information.
+
+Technology Stack
+
+- Next.js
+- React
+- TypeScript
+- JavaScript
+- Tailwind CSS
+- HTML5 Canvas API
+- Lucide React
+- Vitest
+- Vercel
 
 ## Getting Started
 
-First, run the development server:
+Clone the repository:
+
+```bash
+git clone https://github.com/ahmadhassan-cyber/privacy-image_compressor.git
+cd privacy-image_compressor
+```
+
+Install dependencies:
+
+```bash
+npm ci
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Testing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run automated tests:
 
-## Learn More
+```bash
+npm test -- --run
+```
 
-To learn more about Next.js, take a look at the following resources:
+Run lint checks:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run lint
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Create a production build:
 
-## Deploy on Vercel
+```bash
+npm run build
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+SEO and Discoverability
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The website includes:
+
+- XML sitemap
+- Robots.txt
+- Page-specific metadata
+- Canonical URLs
+- WebApplication structured data
+- Dedicated compression landing pages
+
+Feedback and Contributions
+
+Suggestions, bug reports and feature requests are welcome.
+
+Please use the GitHub Issues section to report problems
+or suggest improvements.
+
+Future Roadmap
+
+- Additional image processing utilities
+- PDF tools based on user demand
+- Document processing utilities
+- Continued performance and accessibility improvements
+
+---
+
+Built with a focus on privacy, simplicity and accessibility.
+
+[Visit ImageCompressor](https://privacy-image-compressor-ten.vercel.app/)
+
