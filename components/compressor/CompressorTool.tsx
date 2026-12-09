@@ -30,14 +30,14 @@ const quickSizes = [20, 50, 100, 200];
 
 const advancedSizes = [
   { label: "500 KB", value: 500 },
-  { label: "1 MB", value: 1024 },
-  { label: "2 MB", value: 2048 },
-  { label: "5 MB", value: 5120 },
-  { label: "10 MB", value: 10240 },
+  { label: "1 MB", value: 1000 },
+  { label: "2 MB", value: 2000 },
+  { label: "5 MB", value: 5000 },
+  { label: "10 MB", value: 10000 },
 ];
 
 function formatSize(bytes: number) {
-  return `${(bytes / 1024).toFixed(2)} KB`;
+  return `${(bytes / 1000).toFixed(2)} KB`;
 }
 
 function LocalImage({

@@ -9,7 +9,7 @@ export async function compressImage(
 
   const image = await loadImage(file);
 
-  const targetBytes = Number(targetSize) * 1024;
+  const targetBytes = Math.floor(Number(targetSize) * 1000);
 
   if (!Number.isFinite(targetBytes) || targetBytes <= 0) {
     throw new Error("Invalid target size");
