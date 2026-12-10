@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import ToolStructuredData from "@/components/shared/ToolStructuredData";
 import CompressorTool from "../components/compressor/CompressorTool";
