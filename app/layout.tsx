@@ -5,35 +5,28 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
+import { siteUrl } from "@/config/compressionPages";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+
   title: {
-    default: "ImageCompressor  - Compress Images Online Free",
-    template: "%s | ImageCompressor ",
+    default: "Free Online Image Tools | ImageCompressor",
+    template: "%s | ImageCompressor",
   },
 
   description:
-    "Compress JPG, PNG and WebP images online to your desired size. Fast, free and privacy-focused image compression directly in your browser.",
+    "Compress, convert and resize images online for free. Fast, private image processing directly in your browser without uploading your files.",
 
-  keywords: [
-    "image compressor",
-    "compress image online",
-    "compress JPG",
-    "compress PNG",
-    "compress WebP",
-    "reduce image size",
-    "image optimizer",
-    "compress image to 100KB",
-    "compress image to 200KB",
-    "compress image to 500KB",
-  ],
+  applicationName: "ImageCompressor",
 
   authors: [
     {
-      name: "ImageCompressor ",
+      name: "ImageCompressor",
     },
   ],
 
-  creator: "ImageCompressor ",
+  creator: "ImageCompressor",
 
   verification: {
     google: "mEYUwbvpWtDrCV0qzRBV4v84Hf3T0UH3aHngWBgDhqQ",
@@ -45,10 +38,19 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "ImageCompressor AI - Compress Images Online Free",
+    title: "Free Online Image Tools | ImageCompressor",
     description:
-      "Compress JPG, PNG and WebP images to your desired size. Fast, free and privacy-focused.",
+      "Compress, convert and resize images privately in your browser. Free and no registration required.",
+    siteName: "ImageCompressor",
+    locale: "en_US",
     type: "website",
+  },
+
+  twitter: {
+    card: "summary",
+    title: "Free Online Image Tools | ImageCompressor",
+    description:
+      "Free, fast and private browser-based image tools.",
   },
 };
 
@@ -60,15 +62,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="min-h-screen bg-[#F4F6F8] text-[#1A202C]">
-
         <Header />
 
-        <main>
-          {children}
-        </main>
+        <main>{children}</main>
 
         <Footer />
-      <Analytics />
+
+        <Analytics />
       </body>
     </html>
   );
