@@ -1,4 +1,3 @@
-
 import type { MetadataRoute } from "next";
 
 import {
@@ -9,7 +8,7 @@ import {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const existingRoutes = [
-    "",
+    "/",
     "/image-converter",
     "/image-resizer",
     "/about",
