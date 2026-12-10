@@ -1,3 +1,5 @@
+import { siteUrl } from "@/config/compressionPages";
+
 interface ToolStructuredDataProps {
   name: string;
   description: string;
@@ -9,9 +11,6 @@ export default function ToolStructuredData({
   description,
   path,
 }: ToolStructuredDataProps) {
-  const siteUrl =
-    "https://privacy-image-compressor-ten.vercel.app";
-
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",

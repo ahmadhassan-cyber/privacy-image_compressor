@@ -1,5 +1,5 @@
-
 import type { Metadata } from "next";
+import ToolStructuredData from "../shared/ToolStructuredData";
 
 import {
   ShieldCheck,
@@ -103,9 +103,17 @@ export default function CompressionLandingPage({
           </p>
         </section>
 
-        {/* EXISTING COMPRESSOR */}
+       {/* STRUCTURED DATA */}
 
-        <CompressorTool initialTarget={size} />
+       <ToolStructuredData
+        name={`Compress Image to ${size}KB`}
+        description={page.description}
+        path={`/${page.slug}`}
+           />
+
+       {/* EXISTING COMPRESSOR */}
+
+       <CompressorTool initialTarget={size} />
 
         {/* INTERNAL LINKS */}
 
