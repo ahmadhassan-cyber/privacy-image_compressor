@@ -77,7 +77,7 @@ export default function ToolContent({
       </section>
 
       <section className="rounded-2xl border border-gray-200 bg-white p-6">
-        <h2 className="text-2xl font-bold">
+        <h2 className="text-2xl font-bold text-gray-900">
           How to Use the {title}
         </h2>
 
@@ -97,7 +97,7 @@ export default function ToolContent({
       </section>
 
       <section>
-        <h2 className="mb-6 text-center text-2xl font-bold">
+        <h2 className="mb-6 text-center text-2xl font-bold text-gray-900">
           Frequently Asked Questions
         </h2>
 
