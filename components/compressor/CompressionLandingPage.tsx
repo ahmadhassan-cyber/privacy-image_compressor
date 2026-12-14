@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import ToolStructuredData from "../shared/ToolStructuredData";
 
@@ -13,6 +14,7 @@ import ToolCards from "../shared/ToolCards";
 
 import {
   compressionPages,
+  compressionGuides,
   siteUrl,
   type CompressionSize,
 } from "../../config/compressionPages";
@@ -56,6 +58,7 @@ export default function CompressionLandingPage({
   size,
 }: CompressionLandingPageProps) {
   const page = compressionPages[size];
+  const guide = compressionGuides[size];
 
   const faqs = [
     {
@@ -85,6 +88,7 @@ export default function CompressionLandingPage({
       answer:
         "Yes. You can use this image compressor for free without creating an account.",
     },
+    ...guide.faqs,
   ];
 
   return (
@@ -171,6 +175,41 @@ export default function CompressionLandingPage({
           <p className="mt-4 rounded-lg bg-blue-50 p-3 text-sm leading-relaxed text-blue-800">
             {page.quality}
           </p>
+        </section>
+        
+         <section className="mt-8 rounded-xl border border-gray-200 bg-white p-5 sm:p-6">
+          <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">
+           {guide.heading}
+           </h2>
+
+           <ul className="mt-4 space-y-3">
+           {guide.tips.map((tip) => (
+          <li
+           key={tip}
+           className="flex items-start gap-3 text-sm leading-relaxed text-gray-700" >
+         <CheckCircle
+          aria-hidden="true"
+          className="mt-0.5 h-5 w-5 shrink-0 text-green-600"/>
+         <span>{tip}</span>
+         </li>
+          ))}
+         </ul>
+
+         <p className="mt-4 text-sm leading-relaxed text-gray-600">
+           If your image is still too large, use our{" "}
+         <Link
+            href="/image-resizer"
+            className="font-medium text-blue-600 hover:underline">
+          image resizer
+           </Link>{" "}
+           to reduce its dimensions. If you need a different
+          file format, try our{" "}
+            <Link
+           href="/image-converter"
+           className="font-medium text-blue-600 hover:underline">
+          image converter
+         </Link>.
+            </p>
         </section>
 
         {/* PRIVACY */}
